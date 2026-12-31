@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier Demo | Shop</title>
+  <meta name="description" content="Featured product section built with plain HTML, CSS and JavaScript.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <p class="logo">Atelier Demo</p>
+      <nav class="nav" aria-label="Main">
+        <a href="#shop">Shop</a>
+        <button type="button" class="cart" id="cart-button" aria-haspopup="dialog">
+          Cart <span class="cart__count" id="cart-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <noscript><p>Please enable JavaScript to choose options and add to cart.</p></noscript>
+
+    <section class="product" aria-labelledby="product-title">
+      <figure class="product__media">
+        <img id="product-image" src="images/dress-terracotta.svg" alt="Wrap dress in Terracotta" width="800" height="1000">
+      </figure>
+
+      <div class="product__info">
+        <p class="eyebrow">Featured product</p>
+        <h1 id="product-title">Sanganer Wrap Dress</h1>
+        <p class="price">₹3,490</p>
+        <p class="description">A soft cotton wrap dress with a tie waist and fluid skirt. Easy from desk to dinner.</p>
+
+        <form id="product-form">
+          <fieldset class="options">
+            <legend>Colour: <span id="color-name"></span></legend>
+            <div class="options__list" id="color-options"></div>
+          </fieldset>
+
+          <fieldset class="options">
+            <legend>Size</legend>
+            <div class="options__list" id="size-options"></div>
+          </fieldset>
+
+          <p class="stock" id="stock-status" aria-live="polite"></p>
+          <p class="stock-summary" id="stock-summary"></p>
+
+          <button class="button" id="add-button" type="submit" disabled>Select a size</button>
+          <p class="feedback" id="feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="shop" id="shop" aria-labelledby="shop-title">
+      <h2 id="shop-title">Shop the collection</h2>
+      <div class="toolbar">
+        <label>Search <input type="search" id="search" placeholder="e.g. kurta"></label>
+        <label>Category
+          <select id="category">
+            <option value="all">All</option>
+            <option value="clothing">Clothing</option>
+            <option value="accessories">Accessories</option>
+          </select>
+        </label>
+        <label>Sort by
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </label>
+        <label class="toolbar__check"><input type="checkbox" id="saved-only"> Wishlist only (<span id="saved-count">0</span>)</label>
+      </div>
+      <p class="results" id="results" role="status"></p>
+      <ul class="grid" id="grid"></ul>
+    </section>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related__header">
+        <h2 id="related-title">You may also like</h2>
+        <div class="related__controls">
+          <button type="button" class="arrow" id="prev-button" aria-label="Scroll to previous products">&#8592;</button>
+          <button type="button" class="arrow" id="next-button" aria-label="Scroll to next products">&#8594;</button>
+        </div>
+      </div>
+      <ul class="related__track" id="related-track" tabindex="0" aria-label="Related products"></ul>
+    </section>
+  </main>
+
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer__header">
+      <h2 id="drawer-title">Your cart</h2>
+      <button type="button" class="arrow" id="close-cart" aria-label="Close cart">&#215;</button>
+    </div>
+    <ul class="drawer__list" id="cart-lines"></ul>
+    <p id="shipping-note"></p>
+    <p class="drawer__total">Subtotal <strong id="subtotal"></strong></p>
+    <p class="results">Demo store: checkout is not connected.</p>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
